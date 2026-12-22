@@ -19,7 +19,7 @@ Il sito è una sola pagina divisa in otto tavole.
 | 04 · Tavole e assiemi | Tavole Inventor (A3 e A4) e manovellismo a quattro cilindri con moto ed esploso |
 | 05 · Prodotto | Oggetti per la stampa 3D; borraccia con tappo che si svita; scatola snap-fit caricata dai file STL esportati da Fusion 360 |
 | 06 · AutoCAD 3D | Scala a chiocciola e moka in esploso; due render con luce solare e materiali |
-| 07 · Architettura | Tavola, vista esterna e vista interna in Revit, planimetria in AutoCAD; la pianta in Excalidraw diventa un edificio 3D |
+| 07 · Architettura | Tavola, vista esterna e vista interna in Revit, planimetria in AutoCAD; la pianta in Excalidraw diventa un edificio 3D; simulazione della casa con tetto che si solleva, ombre secondo l'ora e muri che si spostano |
 | 08 · Profilo | Formazione e certificazioni |
 
 ## Come provarlo
@@ -40,6 +40,7 @@ assets/
     three.min.js       three.js r147 (MIT)
     OrbitControls.js   controlli orbitali di three.js (MIT)
     scenes.js          scene 3D: Möbius, scala, manovellismo, borraccia, scatola, edificio
+    casa.js            simulazione della casa: tetto, luce e muri
     plan.js            lettura della pianta Excalidraw e costruzione dell'edificio
     scatola.js         i due file STL della scatola, incorporati come dati
 ```
@@ -47,6 +48,7 @@ assets/
 ## Note di trasparenza
 
 - Le animazioni del manovellismo e della borraccia sono ricostruzioni semplificate fatte nel browser; il profilo della borraccia segue le proporzioni dei miei render in Fusion 360. La scatola snap-fit, invece, carica i file STL esportati da Fusion 360.
+- Nella simulazione della casa tramezzi e aperture sono ricostruiti dalla planimetria: superfici e spostamenti dei muri sono indicativi.
 - Le tavole Inventor sono esercitazioni guidate dei corsi seguiti.
 - Il laboratorio parametrico calcola tutto nel browser: la pagina non invia dati a nessun server.
 - L'unico servizio esterno è Google Fonts, per i caratteri IBM Plex.
