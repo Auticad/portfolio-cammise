@@ -68,7 +68,7 @@ figcaption{font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:
 #casa-ora{position:absolute;left:14px;top:12px;font:500 14px/1 var(--mono);background:#fff;padding:6px}
 #casa-vista{position:absolute;right:12px;top:12px}
 .casa-passi{display:flex;flex-wrap:wrap;gap:8px}.casa-passi .btn{padding:11px 14px}.casa-passi .btn[aria-current=step]{background:var(--ink);color:#fff}
-.casa-bar{display:flex;gap:16px;align-items:center}#casa-play{min-width:100px}#casa-tempo{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--blu)}
+.casa-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center}#casa-play{min-width:100px}#casa-tempo{flex:1 1 140px;min-width:0;height:44px;margin:0;accent-color:var(--blu)}
 .casa-aree{margin:4px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px}.casa-aree dt{font-size:14.5px;font-weight:500}.casa-aree dd{margin:0;font:15px/1.5 var(--mono);color:var(--blu)}
 @media(max-width:640px){#gl-casa{aspect-ratio:1/1}.casa-tag{font-size:12px;padding:5px 6px}}
 .edi-mini{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:10px;align-items:flex-start}.edi-vista{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px}.edi-comandi{flex:1.1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}.edi-comandi .btn{padding:11px 14px}.edi-comandi .rng{flex-basis:100%}
@@ -114,11 +114,12 @@ dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:16
   <span class="links">
     <a href="#lab">01 LABORATORIO</a>
     <a href="#meccanica">02 MECCANICA</a>
-    <a href="#tavole">03 TAVOLE</a>
-    <a href="#prodotto">04 PRODOTTO</a>
-    <a href="#autocad3d">05 AUTOCAD 3D</a>
-    <a href="#architettura">06 ARCHITETTURA</a>
-    <a href="#profilo">07 PROFILO</a>
+    <a href="#piastre">03 PIASTRE</a>
+    <a href="#tavole">04 TAVOLE</a>
+    <a href="#prodotto">05 PRODOTTO</a>
+    <a href="#autocad3d">06 AUTOCAD 3D</a>
+    <a href="#architettura">07 ARCHITETTURA</a>
+    <a href="#profilo">08 PROFILO</a>
   </span>
 </nav>
 
@@ -198,7 +199,7 @@ dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:16
       </div>
     </div>
   </div>
-  <div class="head" style="border-top:1px solid var(--line)"><h2>Piastre e supporti meccanici</h2><span class="lab">Tav. 03 · AutoCAD 3D</span></div>
+  <div class="head" id="piastre" style="border-top:1px solid var(--line);scroll-margin-top:60px"><h2>Piastre e supporti meccanici</h2><span class="lab">Tav. 03 · AutoCAD 3D</span></div>
   <div class="proj row">
     <div class="info">
       <p>Sei componenti con funzioni diverse: supporti, forcelle, un corpo flangiato in sezione, un morsetto a V. Modellati per estrusione e sottrazione di volumi, cioè con operazioni che corrispondono a lavorazioni reali.</p>
@@ -353,9 +354,9 @@ dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:16
       <div class="anim" style="margin-top:10px">
         <div class="gl" id="gl-casa" role="group" aria-label="Modello 3D della casa: il tetto si solleva, le ombre cambiano con l'ora, tre tramezzi si spostano"><div id="casa-ora"></div><button class="btn" id="casa-vista" type="button" hidden>Riprendi la vista guidata</button></div>
         <div class="casa-passi" id="casa-passi"></div>
-        <div class="casa-bar"><button class="btn" id="casa-play" type="button">PAUSA</button><input id="casa-tempo" type="range" min="0" step="0.05" value="0" aria-label="Avanzamento della simulazione"></div>
-        <dl class="casa-aree"><div><dt>A. Parete a sinistra, 0,90 m</dt><dd id="casa-areaA"></dd></div><div><dt>B. Setti centrali, 0,90 m</dt><dd id="casa-areaB"></dd></div><div><dt>C. Divisorio in basso, 0,80 m</dt><dd id="casa-areaC"></dd></div></dl>
-        <p class="note">La planimetria qui sopra in volume: 14,40 × 10,00 m con altezza interna 2,70 m. Tramezzi e aperture sono ricostruiti dalla planimetria e gli spostamenti sono dimostrativi, quindi le superfici sono indicative. Sole calcolato all'equinozio a 45° N, in ore solari, con il nord posto per convenzione in alto nella pianta.</p>
+        <div class="casa-bar"><button class="btn" id="casa-play" type="button">PAUSA</button><input id="casa-tempo" type="range" min="0" step="0.05" value="0" aria-label="Avanzamento della simulazione"><button class="btn" id="casa-arredo" type="button">TOGLI L'ARREDO</button></div>
+        <dl class="casa-aree"><div><dt>A. Bagno in alto, parete spostata di 0,40 m</dt><dd id="casa-areaA"></dd></div><div><dt>B. Passaggio al soggiorno, quinta spostata di 0,90 m</dt><dd id="casa-areaB"></dd></div><div><dt>C. Bagno in basso, parete spostata di 0,50 m</dt><dd id="casa-areaC"></dd></div></dl>
+        <p class="note">La planimetria AutoCAD qui sopra in volume: 14,40 × 10,00 m, altezza interna 2,70 m. Muri, aperture e arredo seguono la tavola, con posizioni misurate sull'immagine: le superfici sono indicative. Il tetto e gli spostamenti dei muri sono dimostrativi. Sole calcolato all'equinozio a 45° N, in ore solari, con il nord posto per convenzione in alto nella pianta.</p>
       </div>
       <p class="sub">Prova con la tua pianta</p>
       <div class="edi-mini">
